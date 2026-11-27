@@ -1,0 +1,176 @@
+/* The document is the visual focus: generous measure, calm rhythm. */
+.tiptap {
+  outline: none;
+  font-size: var(--fs-17);
+  line-height: 1.72;
+  letter-spacing: -0.003em;
+  caret-color: var(--text);
+  overflow-wrap: anywhere;
+}
+.tiptap > * + * {
+  margin-top: 0.85em;
+}
+.tiptap p {
+  margin: 0;
+}
+.tiptap h1 {
+  margin-top: 1.7em;
+  font-size: var(--fs-28);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.tiptap h2 {
+  margin-top: 1.5em;
+  font-size: var(--fs-22);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.tiptap h3 {
+  margin-top: 1.4em;
+  font-size: var(--fs-17);
+  font-weight: var(--fw-semibold);
+}
+.tiptap ul,
+.tiptap ol {
+  padding-left: 1.4em;
+}
+.tiptap li > p {
+  margin: 0;
+}
+.tiptap li + li {
+  margin-top: 0.3em;
+}
+.tiptap blockquote {
+  margin-left: 0;
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--line-strong);
+  color: var(--text-secondary);
+}
+.tiptap code {
+  padding: 0.12em 0.35em;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  font-size: 0.88em;
+}
+.tiptap pre {
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-sunken);
+  overflow-x: auto;
+  font-size: var(--fs-13);
+}
+.tiptap pre code {
+  padding: 0;
+  background: none;
+}
+.tiptap hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+/* Comment anchors */
+.comment-anchor {
+  background: var(--highlight);
+  border-radius: 2px;
+  box-decoration-break: clone;
+  transition: background var(--dur-fast) var(--ease);
+  cursor: pointer;
+}
+.comment-anchor:hover,
+.comment-anchor.active {
+  background: var(--highlight-active);
+}
+
+/* Collaborator cursors: a thin caret; the name appears when it moves, then fades. */
+.collab-caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 2px solid var(--caret-color);
+  word-break: normal;
+  pointer-events: none;
+}
+.collab-caret-label {
+  position: absolute;
+  top: -1.55em;
+  left: -2px;
+  padding: 1px 6px;
+  border-radius: 4px 4px 4px 0;
+  background: var(--caret-color);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0;
+  animation: caret-label 2.6s var(--ease) 1;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.collab-caret:hover .collab-caret-label {
+  opacity: 1;
+}
+@keyframes caret-label {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.ProseMirror-yjs-selection {
+  opacity: 0.85;
+}
+
+/* Floating formatting bar (appears on selection only) */
+.bubble {
+  display: flex;
+  width: max-content; /* so the popper measures the real width and centers the bar on the selection */
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-md);
+  background: var(--text);
+  box-shadow: var(--shadow-pop);
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+}
+.bubble button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: #e9e9ec;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.bubble button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.bubble button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.bubble .sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
